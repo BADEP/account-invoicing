@@ -10,6 +10,8 @@ from .. import post_init_hook
 
 
 class TestInvoiceRefundLinkBase(BaseCommon):
+    _test_user_groups = None
+
     is_modify = False
 
     @classmethod
@@ -43,33 +45,22 @@ class TestInvoiceRefundLinkBase(BaseCommon):
             }
         )
         cls.invoice_lines = [
-            (
-                0,
-                False,
-                {
-                    "name": "Test section",
-                    "display_type": "line_section",
-                },
-            ),
-            (
-                0,
-                False,
+            Command.create({"name": "Test section", "display_type": "line_section"}),
+            Command.create(
                 {
                     "name": "Test description #1",
                     "account_id": default_line_account.id,
                     "quantity": 1.0,
                     "price_unit": 100.0,
-                },
+                }
             ),
-            (
-                0,
-                False,
+            Command.create(
                 {
                     "name": "Test description #2",
                     "account_id": default_line_account.id,
                     "quantity": 2.0,
                     "price_unit": 25.0,
-                },
+                }
             ),
         ]
         cls.invoice = cls.env["account.move"].create(
@@ -109,8 +100,6 @@ class TestInvoiceRefundLinkBase(BaseCommon):
 
 
 class TestInvoiceRefundLink(TestInvoiceRefundLinkBase):
-    _test_user_groups = None
-
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -143,8 +132,6 @@ class TestInvoiceRefundLink(TestInvoiceRefundLinkBase):
 
 
 class TestInvoiceRefundNoModifyLink(TestInvoiceRefundLinkBase):
-    _test_user_groups = None
-
     is_modify = False
 
     def test_refund_link(self):
@@ -152,8 +139,6 @@ class TestInvoiceRefundNoModifyLink(TestInvoiceRefundLinkBase):
 
 
 class TestInvoiceRefundModifyLink(TestInvoiceRefundLinkBase):
-    _test_user_groups = None
-
     is_modify = True
 
     def test_refund_link(self):

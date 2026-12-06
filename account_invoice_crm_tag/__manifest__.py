@@ -9,9 +9,9 @@
     "license": "AGPL-3",
     "depends": ["sale"],
     "data": [
+        "security/ir.access.csv",
         "views/account_invoice_views.xml",
         "report/account_invoice_report.xml",
-        "security/ir.access.csv",
     ],
     "application": False,
     "installable": True,

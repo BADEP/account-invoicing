@@ -8,7 +8,7 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestInvoiceTripleDiscount(BaseCommon):
-    _test_user_groups = None
+    _test_user_groups = ("account.group_account_invoice",)
 
     @classmethod
     def setUpClass(cls):
@@ -55,7 +55,8 @@ class TestInvoiceTripleDiscount(BaseCommon):
             line_form.tax_ids.clear()
             line_form.tax_ids.add(self.tax)
 
-        return invoice_form.save()
+        invoice = invoice_form.save()
+        return invoice
 
     def test_01_discounts(self):
         """Tests multiple discounts in line with taxes"""
